@@ -1,66 +1,358 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เว็บไซต์แรกของฉัน</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 520px;
-      background: #1e293b;
-      padding: 36px 28px;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 2rem;
-    }
-    p {
-      margin: 0 0 24px;
-      color: #cbd5e1;
-      line-height: 1.6;
-    }
-    button {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      padding: 12px 20px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #7dd3fc;
-    }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <h1>สวัสดี GitHub Pages</h1>
-    <p>เว็บไซต์นี้สร้างขึ้นและอัปโหลดผ่าน GitHub เรียบร้อยแล้ว ลองกดปุ่มด้านล่างเพื่อทดสอบการทำงานดูครับ</p>
-    <button id="btn" type="button">กดแล้วนับจำนวน: 0</button>
-  </main>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | ice</title>
 
-  <script>
-    let count = 0;
-    const btn = document.getElementById("btn");
-    btn.addEventListener("click", () => {
-      count += 1;
-      btn.textContent = `กดแล้วนับจำนวน: ${count}`;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Tahoma", sans-serif;
+    background: #fff8fb;
+    color: #55414c;
+    line-height: 1.8;
+}
+
+header {
+    background: rgba(255,255,255,0.95);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #f5dce8;
+}
+
+.logo {
+    color: #e77eaa;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #765568;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e77eaa;
+}
+
+section {
+    padding: 85px 10%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe5ef, #fff8fb);
+}
+
+.hero h1 {
+    font-size: 65px;
+    color: #df78a4;
+}
+
+.hero h2 {
+    font-size: 25px;
+    color: #755267;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #886d7c;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #e78bb0;
+    color: white;
+    padding: 10px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d96e9b;
+    transform: translateY(-3px);
+}
+
+.section-title {
+    text-align: center;
+    color: #df78a4;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.about-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #f5dce8;
+    text-align: center;
+}
+
+.skills {
+    background: #fff0f6;
+}
+
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.skill-card {
+    background: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #f3dce6;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+}
+
+.skill-card .icon {
+    font-size: 40px;
+}
+
+.skill-card h3 {
+    color: #d978a3;
+}
+
+.works-container {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    gap: 18px;
+}
+
+.work-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border-left: 5px solid #e78bb0;
+    box-shadow: 0 4px 15px #f5e1e9;
+}
+
+.work-card h3 {
+    color: #d978a3;
+}
+
+.goal {
+    background: linear-gradient(135deg, #ffe5ef, #fff5f9);
+    text-align: center;
+}
+
+.goal-box {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #f5dce8;
+}
+
+.goal-box h3 {
+    color: #df78a4;
+    font-size: 27px;
+}
+
+footer {
+    background: #e78bb0;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .skill-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ice. ♡</div>
+
+    <nav>
+        <a href="#home">หน้าแรก</a>
+        <a href="#about">แนะนำตัว</a>
+        <a href="#skills">ทักษะ</a>
+        <a href="#works">ผลงาน</a>
+        <a href="#goal">เป้าหมาย</a>
+    </nav>
+</header>
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+    <h1>HELLO, I'M ICE</h1>
+    <h2>ยินดีต้อนรับสู่ Portfolio ของไอซ์ ♡</h2>
+    <p>นักเรียนชั้นมัธยมศึกษาปีที่ 2</p>
+    <a href="#about" class="btn">รู้จักฉันเพิ่มเติม</a>
+</section>
+
+<!-- แนะนำตัว -->
+<section id="about">
+    <h2 class="section-title">♡ ABOUT ME</h2>
+
+    <div class="about-box">
+        <h2 style="color:#df78a4;">สวัสดี เราชื่อไอซ์</h2>
+        <p>
+            ชื่อไอซ์ อายุ 14 ปี
+            กำลังศึกษาอยู่ชั้นมัธยมศึกษาปีที่ 2
+            เป็นคนพูดเยอะ เข้ากับคนง่าย
+            และแสดงออกเป็นบางเรื่อง
+        </p>
+    </div>
+</section>
+
+<!-- ทักษะ -->
+<section class="skills" id="skills">
+    <h2 class="section-title">♡ MY SKILLS</h2>
+
+    <div class="skill-container">
+
+        <div class="skill-card">
+            <div class="icon">🎵</div>
+            <h3>ดนตรี</h3>
+            <p>ความสามารถด้านดนตรี</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🎨</div>
+            <h3>ศิลปะ</h3>
+            <p>ความสามารถด้านศิลปะ</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">📐</div>
+            <h3>คณิตศาสตร์</h3>
+            <p>ความสามารถด้านคณิตศาสตร์</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ผลงาน -->
+<section id="works">
+    <h2 class="section-title">♡ MY ACHIEVEMENTS</h2>
+
+    <div class="works-container">
+
+        <div class="work-card">
+            <h3>🏆 เปตอง</h3>
+            <p>ได้รับรางวัลรองอันดับที่ 1</p>
+        </div>
+
+        <div class="work-card">
+            <h3>🎓 การศึกษา</h3>
+            <p>จบการศึกษาระดับประถมศึกษาปีที่ 6</p>
+        </div>
+
+        <div class="work-card">
+            <h3>💃 Scout Anti Duck</h3>
+            <p>การเต้น Scout Anti Duck อันดับที่ 2</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- เป้าหมาย -->
+<section class="goal" id="goal">
+    <h2 class="section-title">♡ MY DREAM</h2>
+
+    <div class="goal-box">
+        <h3>ความฝันของฉัน</h3>
+        <p style="font-size:45px;">👩🏻‍💼</p>
+        <h3>อยากเป็นประธานบริษัท</h3>
+        <p>
+            ฉันมีความฝันที่อยากจะเป็นประธานบริษัท
+            และอยากพัฒนาตัวเองให้เก่งขึ้น
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>♡ THANK YOU FOR VISITING MY PORTFOLIO ♡</p>
+    <p>PORTFOLIO | ICE</p>
+</footer>
+
+<script>
+// เอฟเฟกต์เลื่อนหน้าอย่างนุ่มนวล
+document.querySelectorAll('nav a, .btn').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const target = document.querySelector(
+            this.getAttribute('href')
+        );
+
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
     });
-  </script>
+});
+</script>
+
 </body>
 </html>
